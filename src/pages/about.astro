@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Về Oatharis — Sứ mệnh & Đội ngũ">
+
+<section class="page-hero">
+  <div class="container fade-up">
+    <h1>Về Oatharis</h1>
+    <p>Thu hẹp khoảng cách giữa hỗ trợ pháp lý chuyên nghiệp và trí tuệ nhân tạo dễ tiếp cận.</p>
+  </div>
+</section>
+
+<section>
+  <div class="container content-grid">
+    <div class="fade-up">
+      <h2>Sứ mệnh</h2>
+      <p>Việc tiếp cận pháp lý không nên là một điều xa xỉ. Oatharis được xây dựng để trao quyền cho cá nhân và doanh nghiệp Việt Nam với sự hỗ trợ pháp lý thông minh, chính xác và có thể trích dẫn.</p>
+      <p>Nền tảng của chúng tôi tập trung vào ba lĩnh vực cốt lõi — Quyền riêng tư dữ liệu, Luật lao động và Luật hình sự — nơi mà hướng dẫn rõ ràng, kịp thời có thể tạo ra sự khác biệt lớn nhất.</p>
+    </div>
+    <div class="fade-up fade-up-delay-1">
+      <h2>Tầm nhìn</h2>
+      <p>Chúng tôi tin rằng AI pháp lý không thay thế luật sư — nó bổ sung cho họ. Oatharis cung cấp lớp hỗ trợ đầu tiên, giúp người dùng hiểu quyền và nghĩa vụ của mình trước khi tìm đến tư vấn chuyên nghiệp khi cần thiết.</p>
+      <p>Mỗi câu trả lời của AI đều được hỗ trợ bởi các điều khoản luật cụ thể, đảm bảo tính minh bạch và có thể kiểm chứng.</p>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff; border-top:1px solid var(--color-border);">
+  <div class="container">
+    <div class="section-header fade-up">
+      <h2>Giá trị cốt lõi</h2>
+    </div>
+    <div class="values-grid">
+      <div class="card fade-up"><h3>Chính xác</h3><p>Mỗi câu trả lời trích dẫn điều khoản pháp luật cụ thể — PDPL 2025, Bộ luật Lao động 2019, Bộ luật Hình sự 2015.</p></div>
+      <div class="card fade-up fade-up-delay-1"><h3>Minh bạch</h3><p>Không có hộp đen. Người dùng luôn thấy nguồn luật đằng sau mỗi hướng dẫn.</p></div>
+      <div class="card fade-up fade-up-delay-2"><h3>Tiếp cận</h3><p>Hỗ trợ pháp lý chất lượng cho mọi người, mọi lúc, bằng cả tiếng Việt và tiếng Anh.</p></div>
+      <div class="card fade-up fade-up-delay-3"><h3>Bảo mật</h3><p>Dữ liệu người dùng được bảo vệ nghiêm ngặt, tuân thủ chính PDPL 2025.</p></div>
+    </div>
+  </div>
+</section>
+
+</BaseLayout>
+
+<style>
+  .page-hero {
+    padding: 10rem 0 4rem;
+    background: linear-gradient(135deg, #0f1923, #1a2b4b);
+    color: #fff;
+    text-align: center;
+  }
+  .page-hero h1 { color: #fff; margin-bottom: 1rem; }
+  .page-hero p { color: rgba(255,255,255,0.7); font-size: 1.15rem; max-width: 560px; margin: 0 auto; }
+  .content-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+  .content-grid h2 { margin-bottom: 1rem; }
+  .content-grid p { color: var(--color-text-light); margin-bottom: 1rem; font-size: 1.02rem; }
+  .section-header { text-align: center; margin-bottom: 3rem; }
+  .values-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  @media (max-width: 768px) {
+    .content-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .values-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 480px) { .values-grid { grid-template-columns: 1fr; } }
+</style>

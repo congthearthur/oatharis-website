@@ -1,0 +1,157 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const { title, description = 'Oatharis — Nền tảng AI pháp lý cao cấp chuyên về Quyền riêng tư dữ liệu, Luật lao động và Luật hình sự Việt Nam.', ogImage } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  {ogImage && <meta property="og:image" content={ogImage} />}
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="sitemap" href="/sitemap-index.xml" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav-inner">
+      <a href="/" class="logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        <span>Oatharis</span>
+      </a>
+      <div class="nav-links">
+        <a href="/#expertise">Lĩnh vực</a>
+        <a href="/#how-it-works">Cách hoạt động</a>
+        <a href="/blog">Blog</a>
+        <a href="/about">Về chúng tôi</a>
+        <a href="/#cta" class="btn btn-dark" style="padding:0.6rem 1.5rem; font-size:0.85rem;">Dùng thử AI</a>
+      </div>
+      <button class="menu-toggle" aria-label="Menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <slot />
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="/" class="logo">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          <span>Oatharis</span>
+        </a>
+        <p>Nền tảng AI pháp lý cao cấp thu hẹp khoảng cách giữa hỗ trợ pháp lý chuyên nghiệp và trí tuệ nhân tạo.</p>
+      </div>
+      <div class="footer-links">
+        <div>
+          <h4>Lĩnh vực</h4>
+          <a href="/#expertise">Quyền riêng tư dữ liệu</a>
+          <a href="/#expertise">Luật lao động</a>
+          <a href="/#expertise">Luật hình sự</a>
+        </div>
+        <div>
+          <h4>Liên kết</h4>
+          <a href="/about">Về chúng tôi</a>
+          <a href="/blog">Blog pháp lý</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; {new Date().getFullYear()} Oatharis. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <style>
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(249,248,246,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--color-primary);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--color-text);
+    }
+    .nav-links a:hover { color: var(--color-primary); }
+    .menu-toggle { display: none; background: none; border: none; cursor: pointer; color: var(--color-primary); }
+
+    .site-footer {
+      background: var(--color-dark);
+      color: rgba(255,255,255,0.7);
+      padding: 4rem 0 2rem;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    .footer-brand .logo { color: #fff; margin-bottom: 1rem; }
+    .footer-brand p { max-width: 360px; font-size: 0.9rem; line-height: 1.7; }
+    .footer-links div { display: flex; flex-direction: column; gap: 0.75rem; }
+    .footer-links h4 { font-family: var(--font-serif); color: #fff; font-size: 1rem; margin-bottom: 0.25rem; }
+    .footer-links a { font-size: 0.88rem; transition: color 0.2s; }
+    .footer-links a:hover { color: #fff; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 1.5rem; font-size: 0.82rem; color: rgba(255,255,255,0.4); }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: block; }
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+    }
+  </style>
+
+  <script>
+    document.querySelector('.menu-toggle')?.addEventListener('click', () => {
+      const links = document.querySelector('.nav-links') as HTMLElement;
+      if (links) {
+        links.style.display = links.style.display === 'flex' ? 'none' : 'flex';
+        links.style.flexDirection = 'column';
+        links.style.position = 'absolute';
+        links.style.top = '72px';
+        links.style.left = '0';
+        links.style.right = '0';
+        links.style.background = 'rgba(249,248,246,0.98)';
+        links.style.padding = '1.5rem';
+        links.style.borderBottom = '1px solid var(--color-border)';
+      }
+    });
+  </script>
+</body>
+</html>
